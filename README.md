@@ -33,6 +33,16 @@ npm run dev                  # http://localhost:3000
 
 `http://localhost` is a secure origin, so the microphone works in Chrome on the same phone (Termux: `npm start` after setup). Connect Swiggy from the banner, complete the phone + OTP consent screen, then speak an order.
 
+## Host on Netlify (no terminal needed)
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/arvarunram-byte/voice-swiggy-agent)
+
+1. Tap the button and sign in to Netlify **with GitHub** (this also grants Netlify read access to the private repo — no tokens anywhere).
+2. In **Environment variables**, add `MISTRAL_API_KEY` with your key before the first deploy.
+3. Deploy, then open the site URL on the phone: the microphone works (HTTPS is a secure origin) and the Swiggy redirect is derived from the site origin automatically.
+
+Note: a public HTTPS URL places orders only while Swiggy's Builders Club review is pending if the consent screen accepts the dynamically registered redirect; localhost is the guaranteed path until they allowlist your domain.
+
 ## API
 
 | Route | Method | Input | Output |
