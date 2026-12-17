@@ -1,7 +1,10 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
-const isHosted = process.env.NETLIFY === 'true';
+const isHosted =
+  process.env.NETLIFY === 'true' ||
+  Boolean(process.env.NETLIFY_BLOBS_CONTEXT) ||
+  Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME);
 const dataDir = path.join(process.cwd(), '.data');
 
 async function blobStore() {
